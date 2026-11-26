@@ -24,47 +24,24 @@ class _SplashScreenPageState extends State<SplashScreenPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFF1E3A8A),
+    return const Scaffold(
+      backgroundColor: Color(0xFF1E3A8A),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.15),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.point_of_sale_rounded,
-                size: 72,
-                color: Colors.white,
-              ),
-            ),
-            const SizedBox(height: 20),
-            const Text(
+            Icon(Icons.point_of_sale, size: 80, color: Colors.white),
+            SizedBox(height: 16),
+            Text(
               'SmartKasir',
               style: TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
-                letterSpacing: 1.2,
               ),
             ),
-            const SizedBox(height: 8),
-            const Text(
-              'Sistem Kasir & Manajemen Toko Digital',
-              style: TextStyle(
-                fontSize: 13,
-                color: Colors.white70,
-              ),
-            ),
-            const SizedBox(height: 36),
-            const CircularProgressIndicator(
-              color: Colors.white,
-              strokeWidth: 2.5,
-            ),
+            SizedBox(height: 8),
+            CircularProgressIndicator(color: Colors.white),
           ],
         ),
       ),
