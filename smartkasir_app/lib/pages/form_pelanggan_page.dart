@@ -39,7 +39,7 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
       text: isEdit ? widget.pelanggan!.namaPelanggan : '',
     );
     _nomorWaController = TextEditingController(
-      text: isEdit ? widget.pelanggan!.nomorwa : '',
+      text: isEdit ? widget.pelanggan!.nomorWa : '',
     );
     _alamatController = TextEditingController(
       text: isEdit ? widget.pelanggan!.alamat : '',
@@ -171,7 +171,7 @@ class _FormPelangganPageState extends State<FormPelangganPage> {
       id: isEdit ? widget.pelanggan!.id : null,
       kodePelanggan: _kodeController.text.trim(),
       namaPelanggan: _namaController.text.trim(),
-      nomorwa: nomorWaFormatted,
+      nomorWa: nomorWaFormatted,
       alamat: _alamatController.text.trim(),
       latitude: lat,
       longitude: lng,

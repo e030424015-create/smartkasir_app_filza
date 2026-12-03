@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+
 import 'dashboard_page.dart';
+import 'transaksi_pos_page.dart';
+import 'riwayat_transaksi_page.dart';
 import 'profil_toko_page.dart';
 
 class MainNavigationPage extends StatefulWidget {
@@ -13,20 +16,10 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
   int _currentIndex = 0;
 
   final List<Widget> _pages = [
-    const DashboardPage(),
-    const Center(
-      child: Text(
-        'Menu 2: Transaksi Kasir POS (Modul M14)',
-        style: TextStyle(fontSize: 16),
-      ),
-    ),
-    const Center(
-      child: Text(
-        'Menu 3: Riwayat Penjualan & Laporan (Modul M14)',
-        style: TextStyle(fontSize: 16),
-      ),
-    ),
-    const ProfilTokoPage(),
+    DashboardPage(),
+    TransaksiPosPage(),
+    RiwayatTransaksiPage(),
+    ProfilTokoPage(),
   ];
 
   @override
@@ -37,7 +30,7 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
         decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.08),
+              color: Colors.black.withOpacity(0.08),
               blurRadius: 10,
               offset: const Offset(0, -2),
             ),
