@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+﻿import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
@@ -498,9 +498,27 @@ class DatabaseHelper {
     return await db.delete('produk', where: 'id = ?', whereArgs: [id]);
   }
 
-  Future<int> countProduk() async {
+ Future<int> countProduk() async {
     final db = await instance.database;
     final result = await db.rawQuery('SELECT COUNT(*) as total FROM produk');
     return Sqflite.firstIntValue(result) ?? 0;
+  }
+
+  // [BARU MINGGU 15]: Kueri agregasi analitik Top Produk Terlaris dari tabel detail_transaksi
+  Future<List<OmzetMap>> getTopProdukTerlaris({int limit = 5}) async {
+    final db = await instance.database;
+    await _buatTabelTransaksiJikaBelumAda(db);
+    final result = await db.rawQuery('''
+      SELECT
+        id_produk,
+        nama_produk,
+        COALESCE(SUM(jumlah_qty), 0) AS total_qty,
+        COALESCE(SUM(subtotal), 0) AS total_omzet
+      FROM detail_transaksi
+      GROUP BY id_produk, nama_produk
+      ORDER BY total_qty DESC, total_omzet DESC
+      LIMIT ?
+    ''', [limit]);
+    return result;
   }
 }
